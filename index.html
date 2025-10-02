@@ -6,7 +6,7 @@
     <title>FuelTrack Pro - Vehicle Fuel Management</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --primary: #4361ee;
@@ -37,20 +37,20 @@
             color: var(--dark);
             line-height: 1.6;
             min-height: 100vh;
-            padding: 20px;
+            padding: 10px;
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 100%;
             margin: 0 auto;
         }
 
         header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            padding: 20px;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
             background: white;
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
@@ -60,6 +60,7 @@
             display: flex;
             align-items: center;
             gap: 15px;
+            justify-content: center;
         }
 
         .logo i {
@@ -68,7 +69,7 @@
         }
 
         .logo h1 {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 700;
             background: linear-gradient(to right, var(--primary), var(--success));
             -webkit-background-clip: text;
@@ -78,18 +79,22 @@
 
         .nav-tabs {
             display: flex;
-            gap: 10px;
+            gap: 5px;
             background: var(--gray-light);
             padding: 5px;
             border-radius: var(--border-radius);
+            overflow-x: auto;
         }
 
         .nav-tab {
-            padding: 10px 20px;
+            padding: 10px 15px;
             border-radius: var(--border-radius);
             cursor: pointer;
             font-weight: 500;
             transition: var(--transition);
+            white-space: nowrap;
+            flex: 1;
+            text-align: center;
         }
 
         .nav-tab.active {
@@ -98,21 +103,21 @@
         }
 
         .main-content {
-            display: grid;
-            grid-template-columns: 1fr 3fr;
-            gap: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
         .sidebar {
             background: white;
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
-            padding: 25px;
-            height: fit-content;
+            padding: 20px;
+            order: 2;
         }
 
         .vehicle-list {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .vehicle-item {
@@ -153,7 +158,7 @@
         }
 
         .btn {
-            padding: 8px 15px;
+            padding: 10px 15px;
             border: none;
             border-radius: var(--border-radius);
             cursor: pointer;
@@ -161,12 +166,13 @@
             transition: var(--transition);
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
         }
 
         .btn-sm {
-            padding: 5px 10px;
-            font-size: 12px;
+            padding: 8px 12px;
+            font-size: 14px;
         }
 
         .btn-primary {
@@ -198,33 +204,39 @@
             background: white;
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
-            padding: 25px;
+            padding: 20px;
+            order: 1;
         }
 
         .dashboard-header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
         }
 
         .dashboard-header h2 {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 600;
+            text-align: center;
         }
 
         .period-selector {
             display: flex;
-            gap: 10px;
+            gap: 5px;
+            overflow-x: auto;
         }
 
         .period-btn {
-            padding: 8px 15px;
+            padding: 10px 15px;
             background: var(--gray-light);
             border-radius: var(--border-radius);
             cursor: pointer;
             font-weight: 500;
             transition: var(--transition);
+            white-space: nowrap;
+            flex: 1;
+            text-align: center;
         }
 
         .period-btn.active {
@@ -234,15 +246,15 @@
 
         .stats-cards {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
         }
 
         .stat-card {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: white;
-            padding: 20px;
+            padding: 15px;
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
         }
@@ -260,46 +272,26 @@
         }
 
         .stat-card h3 {
-            font-size: 16px;
+            font-size: 14px;
             margin-bottom: 10px;
             opacity: 0.9;
         }
 
         .stat-card .value {
-            font-size: 28px;
+            font-size: 22px;
             font-weight: 700;
         }
 
-        .charts-container {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 25px;
-            margin-bottom: 30px;
-        }
-
-        .chart-card {
-            background: white;
-            padding: 20px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-
-        .chart-card h3 {
-            margin-bottom: 15px;
-            font-size: 18px;
-            color: var(--dark);
-        }
-
         .comparison-cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
         }
 
         .comparison-card {
             background: white;
-            padding: 20px;
+            padding: 15px;
             border-radius: var(--border-radius);
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
@@ -311,7 +303,7 @@
         }
 
         .comparison-value {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 700;
             margin-bottom: 5px;
         }
@@ -354,26 +346,29 @@
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            padding: 15px;
         }
 
         .modal-content {
             background: white;
-            width: 500px;
-            max-width: 90%;
+            width: 100%;
+            max-width: 500px;
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
-            padding: 30px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .modal-header h2 {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 600;
         }
 
@@ -386,7 +381,7 @@
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .form-group label {
@@ -414,21 +409,22 @@
             display: flex;
             justify-content: flex-end;
             gap: 15px;
-            margin-top: 25px;
+            margin-top: 20px;
         }
 
         .table-container {
-            margin-top: 25px;
+            margin-top: 20px;
             overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 600px;
         }
 
         th, td {
-            padding: 15px;
+            padding: 12px;
             text-align: left;
             border-bottom: 1px solid var(--gray-light);
         }
@@ -449,7 +445,7 @@
 
         .empty-state {
             text-align: center;
-            padding: 40px;
+            padding: 30px;
             color: var(--gray);
         }
 
@@ -469,47 +465,123 @@
 
         .section-header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            gap: 15px;
             margin-bottom: 20px;
         }
 
         .section-header h2 {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 600;
+            text-align: center;
         }
 
-        @media (max-width: 1200px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .stats-cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .charts-container {
-                grid-template-columns: 1fr;
-            }
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
 
-        @media (max-width: 768px) {
-            .stats-cards {
-                grid-template-columns: 1fr;
-            }
-            
-            .comparison-cards {
-                grid-template-columns: 1fr;
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--gray-light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .connection-status {
+            padding: 10px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .connection-online {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+
+        .connection-offline {
+            background: rgba(247, 37, 133, 0.2);
+            color: var(--danger);
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
             }
             
             header {
-                flex-direction: column;
-                gap: 20px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .logo {
+                justify-content: flex-start;
             }
             
             .nav-tabs {
-                width: 100%;
-                justify-content: center;
+                width: auto;
+            }
+            
+            .nav-tab {
+                flex: none;
+            }
+            
+            .main-content {
+                flex-direction: row;
+            }
+            
+            .sidebar {
+                width: 300px;
+                order: 1;
+            }
+            
+            .dashboard {
+                flex: 1;
+                order: 2;
+            }
+            
+            .dashboard-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .dashboard-header h2 {
+                text-align: left;
+            }
+            
+            .period-selector {
+                width: auto;
+            }
+            
+            .section-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .section-header h2 {
+                text-align: left;
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .comparison-cards {
+                flex-direction: row;
             }
         }
     </style>
@@ -523,23 +595,29 @@
             </div>
             <div class="nav-tabs">
                 <div class="nav-tab active" data-tab="dashboard">
-                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                    <i class="fas fa-tachometer-alt"></i> <span class="tab-text">Dashboard</span>
                 </div>
                 <div class="nav-tab" data-tab="vehicles">
-                    <i class="fas fa-car"></i> Vehicles
+                    <i class="fas fa-car"></i> <span class="tab-text">Vehicles</span>
                 </div>
                 <div class="nav-tab" data-tab="history">
-                    <i class="fas fa-history"></i> Fuel History
+                    <i class="fas fa-history"></i> <span class="tab-text">History</span>
                 </div>
             </div>
         </header>
+
+        <div class="connection-status connection-online" id="connectionStatus">
+            <i class="fas fa-wifi"></i> Connected to Supabase
+        </div>
 
         <div class="main-content">
             <div class="sidebar">
                 <div class="vehicle-list">
                     <h3>Your Vehicles</h3>
                     <div id="vehiclesContainer">
-                        <!-- Vehicles will be dynamically added here -->
+                        <div class="loading">
+                            <div class="loading-spinner"></div>
+                        </div>
                     </div>
                 </div>
                 <button class="btn btn-primary" id="addVehicleBtn">
@@ -579,17 +657,6 @@
                         </div>
                     </div>
 
-                    <div class="charts-container">
-                        <div class="chart-card">
-                            <h3>Fuel Efficiency Trend</h3>
-                            <canvas id="efficiencyChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>Fuel Cost Distribution</h3>
-                            <canvas id="costChart"></canvas>
-                        </div>
-                    </div>
-
                     <div class="comparison-cards">
                         <div class="comparison-card">
                             <h3>Month over Month</h3>
@@ -626,13 +693,18 @@
                                     <th>Vehicle</th>
                                     <th>Fuel (L)</th>
                                     <th>Cost (₹)</th>
-                                    <th>Odometer</th>
                                     <th>Mileage</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="recentEntriesBody">
-                                <!-- Recent entries will be dynamically added here -->
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="loading">
+                                            <div class="loading-spinner"></div>
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -657,7 +729,13 @@
                                 </tr>
                             </thead>
                             <tbody id="vehiclesTableBody">
-                                <!-- Vehicles will be dynamically added here -->
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="loading">
+                                            <div class="loading-spinner"></div>
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -679,13 +757,18 @@
                                     <th>Vehicle</th>
                                     <th>Fuel (L)</th>
                                     <th>Cost (₹)</th>
-                                    <th>Odometer</th>
                                     <th>Mileage</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="fuelHistoryBody">
-                                <!-- Fuel history will be dynamically added here -->
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="loading">
+                                            <div class="loading-spinner"></div>
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -756,6 +839,10 @@
                 <div class="form-group">
                     <label for="odometer">Odometer Reading</label>
                     <input type="number" id="odometer" class="form-control" placeholder="e.g., 45320" required>
+                </div>
+                <div class="form-group">
+                    <label for="fuelPrice">Fuel Price (₹/L)</label>
+                    <input type="number" id="fuelPrice" class="form-control" step="0.01" placeholder="e.g., 90.5" required>
                 </div>
                 <div class="form-actions">
                     <button type="button" class="btn btn-danger" id="cancelFuelBtn">Cancel</button>
@@ -830,6 +917,10 @@
                     <label for="editOdometer">Odometer Reading</label>
                     <input type="number" id="editOdometer" class="form-control" required>
                 </div>
+                <div class="form-group">
+                    <label for="editFuelPrice">Fuel Price (₹/L)</label>
+                    <input type="number" id="editFuelPrice" class="form-control" step="0.01" required>
+                </div>
                 <div class="form-actions">
                     <button type="button" class="btn btn-danger" id="cancelEditFuelBtn">Cancel</button>
                     <button type="submit" class="btn btn-primary">Update Entry</button>
@@ -839,14 +930,19 @@
     </div>
 
     <script>
+        // Supabase Configuration - Replace with your actual Supabase URL and Key
+        const SUPABASE_URL = 'https://your-project.supabase.co';
+        const SUPABASE_ANON_KEY = 'your-anon-key';
+        
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
         // App State
         const state = {
-            vehicles: JSON.parse(localStorage.getItem('vehicles')) || [],
-            fuelEntries: JSON.parse(localStorage.getItem('fuelEntries')) || [],
-            currentVehicleId: localStorage.getItem('currentVehicleId') || null,
-            currentPeriod: 'monthly',
-            efficiencyChart: null,
-            costChart: null
+            vehicles: [],
+            fuelEntries: [],
+            currentVehicleId: null,
+            currentPeriod: 'monthly'
         };
 
         // DOM Elements
@@ -875,14 +971,22 @@
         const recentEntriesBody = document.getElementById('recentEntriesBody');
         const fuelVehicleSelect = document.getElementById('fuelVehicle');
         const editFuelVehicleSelect = document.getElementById('editFuelVehicle');
+        const connectionStatus = document.getElementById('connectionStatus');
 
         // Initialize the app
-        function init() {
+        async function init() {
             // Set current date as default for fuel entry
             document.getElementById('fuelDate').valueAsDate = new Date();
             document.getElementById('editFuelDate').valueAsDate = new Date();
             
+            // Test Supabase connection
+            await testConnection();
+            
             // Load initial data
+            await loadVehicles();
+            await loadFuelEntries();
+            
+            // Render UI
             renderVehicles();
             renderVehiclesTable();
             renderFuelHistory();
@@ -891,27 +995,177 @@
             
             // If no vehicles, show add vehicle modal
             if (state.vehicles.length === 0) {
-                addVehicleModal.style.display = 'flex';
+                setTimeout(() => {
+                    addVehicleModal.style.display = 'flex';
+                }, 500);
             } else if (!state.currentVehicleId) {
                 // Set first vehicle as current
                 state.currentVehicleId = state.vehicles[0].id;
-                saveState();
             }
-            
-            // Initialize charts
-            initCharts();
         }
 
-        // Save state to localStorage
-        function saveState() {
-            localStorage.setItem('vehicles', JSON.stringify(state.vehicles));
-            localStorage.setItem('fuelEntries', JSON.stringify(state.fuelEntries));
-            localStorage.setItem('currentVehicleId', state.currentVehicleId);
+        // Test Supabase connection
+        async function testConnection() {
+            try {
+                const { data, error } = await supabase.from('vehicles').select('id').limit(1);
+                
+                if (error) {
+                    console.error('Supabase connection error:', error);
+                    connectionStatus.innerHTML = '<i class="fas fa-wifi-slash"></i> Connection Error';
+                    connectionStatus.className = 'connection-status connection-offline';
+                } else {
+                    connectionStatus.innerHTML = '<i class="fas fa-wifi"></i> Connected to Supabase';
+                    connectionStatus.className = 'connection-status connection-online';
+                }
+            } catch (error) {
+                console.error('Connection test failed:', error);
+                connectionStatus.innerHTML = '<i class="fas fa-wifi-slash"></i> Connection Failed';
+                connectionStatus.className = 'connection-status connection-offline';
+            }
         }
 
-        // Generate unique ID
-        function generateId() {
-            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        // Load vehicles from Supabase
+        async function loadVehicles() {
+            try {
+                const { data, error } = await supabase
+                    .from('vehicles')
+                    .select('*')
+                    .order('created_at', { ascending: true });
+                
+                if (error) throw error;
+                
+                state.vehicles = data || [];
+            } catch (error) {
+                console.error('Error loading vehicles:', error);
+                alert('Error loading vehicles: ' + error.message);
+            }
+        }
+
+        // Load fuel entries from Supabase
+        async function loadFuelEntries() {
+            try {
+                const { data, error } = await supabase
+                    .from('fuel_entries')
+                    .select('*, vehicles(name)')
+                    .order('date', { ascending: false });
+                
+                if (error) throw error;
+                
+                state.fuelEntries = data || [];
+            } catch (error) {
+                console.error('Error loading fuel entries:', error);
+                alert('Error loading fuel entries: ' + error.message);
+            }
+        }
+
+        // Save vehicle to Supabase
+        async function saveVehicle(vehicle) {
+            try {
+                const { data, error } = await supabase
+                    .from('vehicles')
+                    .insert([vehicle])
+                    .select();
+                
+                if (error) throw error;
+                
+                return data[0];
+            } catch (error) {
+                console.error('Error saving vehicle:', error);
+                alert('Error saving vehicle: ' + error.message);
+                return null;
+            }
+        }
+
+        // Update vehicle in Supabase
+        async function updateVehicle(vehicle) {
+            try {
+                const { data, error } = await supabase
+                    .from('vehicles')
+                    .update(vehicle)
+                    .eq('id', vehicle.id)
+                    .select();
+                
+                if (error) throw error;
+                
+                return data[0];
+            } catch (error) {
+                console.error('Error updating vehicle:', error);
+                alert('Error updating vehicle: ' + error.message);
+                return null;
+            }
+        }
+
+        // Delete vehicle from Supabase
+        async function deleteVehicleFromSupabase(vehicleId) {
+            try {
+                const { error } = await supabase
+                    .from('vehicles')
+                    .delete()
+                    .eq('id', vehicleId);
+                
+                if (error) throw error;
+                
+                return true;
+            } catch (error) {
+                console.error('Error deleting vehicle:', error);
+                alert('Error deleting vehicle: ' + error.message);
+                return false;
+            }
+        }
+
+        // Save fuel entry to Supabase
+        async function saveFuelEntry(entry) {
+            try {
+                const { data, error } = await supabase
+                    .from('fuel_entries')
+                    .insert([entry])
+                    .select('*, vehicles(name)');
+                
+                if (error) throw error;
+                
+                return data[0];
+            } catch (error) {
+                console.error('Error saving fuel entry:', error);
+                alert('Error saving fuel entry: ' + error.message);
+                return null;
+            }
+        }
+
+        // Update fuel entry in Supabase
+        async function updateFuelEntry(entry) {
+            try {
+                const { data, error } = await supabase
+                    .from('fuel_entries')
+                    .update(entry)
+                    .eq('id', entry.id)
+                    .select('*, vehicles(name)');
+                
+                if (error) throw error;
+                
+                return data[0];
+            } catch (error) {
+                console.error('Error updating fuel entry:', error);
+                alert('Error updating fuel entry: ' + error.message);
+                return null;
+            }
+        }
+
+        // Delete fuel entry from Supabase
+        async function deleteFuelEntryFromSupabase(entryId) {
+            try {
+                const { error } = await supabase
+                    .from('fuel_entries')
+                    .delete()
+                    .eq('id', entryId);
+                
+                if (error) throw error;
+                
+                return true;
+            } catch (error) {
+                console.error('Error deleting fuel entry:', error);
+                alert('Error deleting fuel entry: ' + error.message);
+                return false;
+            }
         }
 
         // Navigation Tabs
@@ -1017,7 +1271,7 @@
         });
 
         // Form Submissions
-        vehicleForm.addEventListener('submit', (e) => {
+        vehicleForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const vehicleName = document.getElementById('vehicleName').value;
@@ -1025,32 +1279,34 @@
             const fuelType = document.getElementById('fuelType').value;
             
             const newVehicle = {
-                id: generateId(),
                 name: vehicleName,
                 number: vehicleNumber,
-                fuelType: fuelType
+                fuel_type: fuelType
             };
             
-            state.vehicles.push(newVehicle);
+            const savedVehicle = await saveVehicle(newVehicle);
             
-            // If this is the first vehicle, set it as current
-            if (state.vehicles.length === 1) {
-                state.currentVehicleId = newVehicle.id;
+            if (savedVehicle) {
+                state.vehicles.push(savedVehicle);
+                
+                // If this is the first vehicle, set it as current
+                if (state.vehicles.length === 1) {
+                    state.currentVehicleId = savedVehicle.id;
+                }
+                
+                renderVehicles();
+                renderVehiclesTable();
+                updateDashboard();
+                
+                addVehicleModal.style.display = 'none';
+                vehicleForm.reset();
+                
+                // Show success message
+                alert('Vehicle added successfully!');
             }
-            
-            saveState();
-            renderVehicles();
-            renderVehiclesTable();
-            updateDashboard();
-            
-            addVehicleModal.style.display = 'none';
-            vehicleForm.reset();
-            
-            // Show success message
-            alert('Vehicle added successfully!');
         });
 
-        fuelForm.addEventListener('submit', (e) => {
+        fuelForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const vehicleId = document.getElementById('fuelVehicle').value;
@@ -1058,11 +1314,12 @@
             const fuelAmount = parseFloat(document.getElementById('fuelAmount').value);
             const fuelCost = parseFloat(document.getElementById('fuelCost').value);
             const odometer = parseInt(document.getElementById('odometer').value);
+            const fuelPrice = parseFloat(document.getElementById('fuelPrice').value);
             
             // Calculate mileage if we have previous entry for this vehicle
             let mileage = 0;
             const previousEntry = state.fuelEntries
-                .filter(entry => entry.vehicleId === vehicleId)
+                .filter(entry => entry.vehicle_id === vehicleId)
                 .sort((a, b) => new Date(b.date) - new Date(a.date))[0];
                 
             if (previousEntry) {
@@ -1073,30 +1330,33 @@
             }
             
             const newEntry = {
-                id: generateId(),
-                vehicleId: vehicleId,
+                vehicle_id: vehicleId,
                 date: date,
-                fuelAmount: fuelAmount,
-                fuelCost: fuelCost,
+                fuel_amount: fuelAmount,
+                fuel_cost: fuelCost,
                 odometer: odometer,
+                fuel_price: fuelPrice,
                 mileage: mileage
             };
             
-            state.fuelEntries.push(newEntry);
-            saveState();
-            renderFuelHistory();
-            renderRecentEntries();
-            updateDashboard();
+            const savedEntry = await saveFuelEntry(newEntry);
             
-            addFuelModal.style.display = 'none';
-            fuelForm.reset();
-            document.getElementById('fuelDate').valueAsDate = new Date();
-            
-            // Show success message
-            alert('Fuel entry added successfully!');
+            if (savedEntry) {
+                state.fuelEntries.unshift(savedEntry);
+                renderFuelHistory();
+                renderRecentEntries();
+                updateDashboard();
+                
+                addFuelModal.style.display = 'none';
+                fuelForm.reset();
+                document.getElementById('fuelDate').valueAsDate = new Date();
+                
+                // Show success message
+                alert('Fuel entry added successfully!');
+            }
         });
 
-        editVehicleForm.addEventListener('submit', (e) => {
+        editVehicleForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const vehicleId = document.getElementById('editVehicleId').value;
@@ -1104,25 +1364,33 @@
             const vehicleNumber = document.getElementById('editVehicleNumber').value;
             const fuelType = document.getElementById('editFuelType').value;
             
-            const vehicleIndex = state.vehicles.findIndex(v => v.id === vehicleId);
-            if (vehicleIndex !== -1) {
-                state.vehicles[vehicleIndex].name = vehicleName;
-                state.vehicles[vehicleIndex].number = vehicleNumber;
-                state.vehicles[vehicleIndex].fuelType = fuelType;
-                
-                saveState();
-                renderVehicles();
-                renderVehiclesTable();
-                updateDashboard();
-                
-                editVehicleModal.style.display = 'none';
-                
-                // Show success message
-                alert('Vehicle updated successfully!');
+            const updatedVehicle = {
+                id: vehicleId,
+                name: vehicleName,
+                number: vehicleNumber,
+                fuel_type: fuelType
+            };
+            
+            const savedVehicle = await updateVehicle(updatedVehicle);
+            
+            if (savedVehicle) {
+                const vehicleIndex = state.vehicles.findIndex(v => v.id === vehicleId);
+                if (vehicleIndex !== -1) {
+                    state.vehicles[vehicleIndex] = savedVehicle;
+                    
+                    renderVehicles();
+                    renderVehiclesTable();
+                    updateDashboard();
+                    
+                    editVehicleModal.style.display = 'none';
+                    
+                    // Show success message
+                    alert('Vehicle updated successfully!');
+                }
             }
         });
 
-        editFuelForm.addEventListener('submit', (e) => {
+        editFuelForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const entryId = document.getElementById('editFuelId').value;
@@ -1131,45 +1399,53 @@
             const fuelAmount = parseFloat(document.getElementById('editFuelAmount').value);
             const fuelCost = parseFloat(document.getElementById('editFuelCost').value);
             const odometer = parseInt(document.getElementById('editOdometer').value);
+            const fuelPrice = parseFloat(document.getElementById('editFuelPrice').value);
             
-            const entryIndex = state.fuelEntries.findIndex(e => e.id === entryId);
-            if (entryIndex !== -1) {
-                // Recalculate mileage
-                let mileage = 0;
-                const previousEntry = state.fuelEntries
-                    .filter(entry => entry.vehicleId === vehicleId && entry.id !== entryId)
-                    .sort((a, b) => new Date(b.date) - new Date(a.date))[0];
-                    
-                if (previousEntry) {
-                    const distance = odometer - previousEntry.odometer;
-                    if (distance > 0) {
-                        mileage = distance / fuelAmount;
-                    }
+            // Recalculate mileage
+            let mileage = 0;
+            const previousEntry = state.fuelEntries
+                .filter(entry => entry.vehicle_id === vehicleId && entry.id !== entryId)
+                .sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+                
+            if (previousEntry) {
+                const distance = odometer - previousEntry.odometer;
+                if (distance > 0) {
+                    mileage = distance / fuelAmount;
                 }
-                
-                state.fuelEntries[entryIndex].vehicleId = vehicleId;
-                state.fuelEntries[entryIndex].date = date;
-                state.fuelEntries[entryIndex].fuelAmount = fuelAmount;
-                state.fuelEntries[entryIndex].fuelCost = fuelCost;
-                state.fuelEntries[entryIndex].odometer = odometer;
-                state.fuelEntries[entryIndex].mileage = mileage;
-                
-                saveState();
-                renderFuelHistory();
-                renderRecentEntries();
-                updateDashboard();
-                
-                editFuelModal.style.display = 'none';
-                
-                // Show success message
-                alert('Fuel entry updated successfully!');
+            }
+            
+            const updatedEntry = {
+                id: entryId,
+                vehicle_id: vehicleId,
+                date: date,
+                fuel_amount: fuelAmount,
+                fuel_cost: fuelCost,
+                odometer: odometer,
+                fuel_price: fuelPrice,
+                mileage: mileage
+            };
+            
+            const savedEntry = await updateFuelEntry(updatedEntry);
+            
+            if (savedEntry) {
+                const entryIndex = state.fuelEntries.findIndex(e => e.id === entryId);
+                if (entryIndex !== -1) {
+                    state.fuelEntries[entryIndex] = savedEntry;
+                    
+                    renderFuelHistory();
+                    renderRecentEntries();
+                    updateDashboard();
+                    
+                    editFuelModal.style.display = 'none';
+                    
+                    // Show success message
+                    alert('Fuel entry updated successfully!');
+                }
             }
         });
 
         // Render Vehicles in Sidebar
         function renderVehicles() {
-            vehiclesContainer.innerHTML = '';
-            
             if (state.vehicles.length === 0) {
                 vehiclesContainer.innerHTML = `
                     <div class="empty-state">
@@ -1179,6 +1455,8 @@
                 `;
                 return;
             }
+            
+            vehiclesContainer.innerHTML = '';
             
             state.vehicles.forEach(vehicle => {
                 const isActive = vehicle.id === state.currentVehicleId;
@@ -1203,7 +1481,6 @@
                 vehicleElement.addEventListener('click', (e) => {
                     if (!e.target.closest('.vehicle-actions')) {
                         state.currentVehicleId = vehicle.id;
-                        saveState();
                         renderVehicles();
                         updateDashboard();
                     }
@@ -1232,8 +1509,6 @@
 
         // Render Vehicles Table
         function renderVehiclesTable() {
-            vehiclesTableBody.innerHTML = '';
-            
             if (state.vehicles.length === 0) {
                 vehiclesTableBody.innerHTML = `
                     <tr>
@@ -1246,12 +1521,14 @@
                 return;
             }
             
+            vehiclesTableBody.innerHTML = '';
+            
             state.vehicles.forEach(vehicle => {
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td>${vehicle.name}</td>
                     <td>${vehicle.number}</td>
-                    <td>${vehicle.fuelType.charAt(0).toUpperCase() + vehicle.fuelType.slice(1)}</td>
+                    <td>${vehicle.fuel_type.charAt(0).toUpperCase() + vehicle.fuel_type.slice(1)}</td>
                     <td class="action-cell">
                         <button class="btn btn-warning btn-sm edit-vehicle-table" data-id="${vehicle.id}">
                             <i class="fas fa-edit"></i> Edit
@@ -1282,12 +1559,10 @@
 
         // Render Fuel History
         function renderFuelHistory() {
-            fuelHistoryBody.innerHTML = '';
-            
             if (state.fuelEntries.length === 0) {
                 fuelHistoryBody.innerHTML = `
                     <tr>
-                        <td colspan="7" class="empty-state">
+                        <td colspan="6" class="empty-state">
                             <i class="fas fa-history"></i>
                             <p>No fuel entries added yet</p>
                         </td>
@@ -1296,20 +1571,15 @@
                 return;
             }
             
-            // Sort entries by date (newest first)
-            const sortedEntries = [...state.fuelEntries].sort((a, b) => new Date(b.date) - new Date(a.date));
+            fuelHistoryBody.innerHTML = '';
             
-            sortedEntries.forEach(entry => {
-                const vehicle = state.vehicles.find(v => v.id === entry.vehicleId);
-                if (!vehicle) return;
-                
+            state.fuelEntries.forEach(entry => {
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td>${new Date(entry.date).toLocaleDateString()}</td>
-                    <td>${vehicle.name}</td>
-                    <td>${entry.fuelAmount.toFixed(1)}</td>
-                    <td>₹${entry.fuelCost.toFixed(0)}</td>
-                    <td>${entry.odometer}</td>
+                    <td>${entry.vehicles.name}</td>
+                    <td>${entry.fuel_amount.toFixed(1)}</td>
+                    <td>₹${entry.fuel_cost.toFixed(0)}</td>
                     <td>${entry.mileage > 0 ? entry.mileage.toFixed(1) + ' km/l' : 'N/A'}</td>
                     <td class="action-cell">
                         <button class="btn btn-warning btn-sm edit-fuel" data-id="${entry.id}">
@@ -1341,12 +1611,10 @@
 
         // Render Recent Entries
         function renderRecentEntries() {
-            recentEntriesBody.innerHTML = '';
-            
             if (state.fuelEntries.length === 0) {
                 recentEntriesBody.innerHTML = `
                     <tr>
-                        <td colspan="7" class="empty-state">
+                        <td colspan="6" class="empty-state">
                             <i class="fas fa-history"></i>
                             <p>No fuel entries added yet</p>
                         </td>
@@ -1356,21 +1624,17 @@
             }
             
             // Get 5 most recent entries
-            const recentEntries = [...state.fuelEntries]
-                .sort((a, b) => new Date(b.date) - new Date(a.date))
-                .slice(0, 5);
+            const recentEntries = state.fuelEntries.slice(0, 5);
+            
+            recentEntriesBody.innerHTML = '';
             
             recentEntries.forEach(entry => {
-                const vehicle = state.vehicles.find(v => v.id === entry.vehicleId);
-                if (!vehicle) return;
-                
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td>${new Date(entry.date).toLocaleDateString()}</td>
-                    <td>${vehicle.name}</td>
-                    <td>${entry.fuelAmount.toFixed(1)}</td>
-                    <td>₹${entry.fuelCost.toFixed(0)}</td>
-                    <td>${entry.odometer}</td>
+                    <td>${entry.vehicles.name}</td>
+                    <td>${entry.fuel_amount.toFixed(1)}</td>
+                    <td>₹${entry.fuel_cost.toFixed(0)}</td>
                     <td>${entry.mileage > 0 ? entry.mileage.toFixed(1) + ' km/l' : 'N/A'}</td>
                     <td class="action-cell">
                         <button class="btn btn-warning btn-sm edit-fuel" data-id="${entry.id}">
@@ -1408,37 +1672,40 @@
             document.getElementById('editVehicleId').value = vehicle.id;
             document.getElementById('editVehicleName').value = vehicle.name;
             document.getElementById('editVehicleNumber').value = vehicle.number;
-            document.getElementById('editFuelType').value = vehicle.fuelType;
+            document.getElementById('editFuelType').value = vehicle.fuel_type;
             
             editVehicleModal.style.display = 'flex';
         }
 
         // Delete Vehicle
-        function deleteVehicle(vehicleId) {
+        async function deleteVehicle(vehicleId) {
             if (!confirm('Are you sure you want to delete this vehicle? All associated fuel entries will also be deleted.')) {
                 return;
             }
             
-            // Remove vehicle
-            state.vehicles = state.vehicles.filter(v => v.id !== vehicleId);
+            const success = await deleteVehicleFromSupabase(vehicleId);
             
-            // Remove associated fuel entries
-            state.fuelEntries = state.fuelEntries.filter(e => e.vehicleId !== vehicleId);
-            
-            // Update current vehicle if needed
-            if (state.currentVehicleId === vehicleId) {
-                state.currentVehicleId = state.vehicles.length > 0 ? state.vehicles[0].id : null;
+            if (success) {
+                // Remove vehicle
+                state.vehicles = state.vehicles.filter(v => v.id !== vehicleId);
+                
+                // Remove associated fuel entries
+                state.fuelEntries = state.fuelEntries.filter(e => e.vehicle_id !== vehicleId);
+                
+                // Update current vehicle if needed
+                if (state.currentVehicleId === vehicleId) {
+                    state.currentVehicleId = state.vehicles.length > 0 ? state.vehicles[0].id : null;
+                }
+                
+                renderVehicles();
+                renderVehiclesTable();
+                renderFuelHistory();
+                renderRecentEntries();
+                updateDashboard();
+                
+                // Show success message
+                alert('Vehicle deleted successfully!');
             }
-            
-            saveState();
-            renderVehicles();
-            renderVehiclesTable();
-            renderFuelHistory();
-            renderRecentEntries();
-            updateDashboard();
-            
-            // Show success message
-            alert('Vehicle deleted successfully!');
         }
 
         // Edit Fuel Entry
@@ -1456,29 +1723,33 @@
             });
             
             document.getElementById('editFuelId').value = entry.id;
-            document.getElementById('editFuelVehicle').value = entry.vehicleId;
+            document.getElementById('editFuelVehicle').value = entry.vehicle_id;
             document.getElementById('editFuelDate').value = entry.date;
-            document.getElementById('editFuelAmount').value = entry.fuelAmount;
-            document.getElementById('editFuelCost').value = entry.fuelCost;
+            document.getElementById('editFuelAmount').value = entry.fuel_amount;
+            document.getElementById('editFuelCost').value = entry.fuel_cost;
             document.getElementById('editOdometer').value = entry.odometer;
+            document.getElementById('editFuelPrice').value = entry.fuel_price;
             
             editFuelModal.style.display = 'flex';
         }
 
         // Delete Fuel Entry
-        function deleteFuelEntry(entryId) {
+        async function deleteFuelEntry(entryId) {
             if (!confirm('Are you sure you want to delete this fuel entry?')) {
                 return;
             }
             
-            state.fuelEntries = state.fuelEntries.filter(e => e.id !== entryId);
-            saveState();
-            renderFuelHistory();
-            renderRecentEntries();
-            updateDashboard();
+            const success = await deleteFuelEntryFromSupabase(entryId);
             
-            // Show success message
-            alert('Fuel entry deleted successfully!');
+            if (success) {
+                state.fuelEntries = state.fuelEntries.filter(e => e.id !== entryId);
+                renderFuelHistory();
+                renderRecentEntries();
+                updateDashboard();
+                
+                // Show success message
+                alert('Fuel entry deleted successfully!');
+            }
         }
 
         // Update Dashboard
@@ -1507,17 +1778,23 @@
             
             // Get current vehicle entries
             const vehicleEntries = state.fuelEntries
-                .filter(entry => entry.vehicleId === state.currentVehicleId)
+                .filter(entry => entry.vehicle_id === state.currentVehicleId)
                 .sort((a, b) => new Date(a.date) - new Date(b.date));
             
             if (vehicleEntries.length === 0) return;
             
             // Calculate basic metrics
-            const totalFuel = vehicleEntries.reduce((sum, entry) => sum + entry.fuelAmount, 0);
-            const totalCost = vehicleEntries.reduce((sum, entry) => sum + entry.fuelCost, 0);
-            const totalDistance = vehicleEntries[vehicleEntries.length - 1].odometer - vehicleEntries[0].odometer;
-            const avgMileage = totalDistance / totalFuel;
-            const costPerKm = totalCost / totalDistance;
+            const totalFuel = vehicleEntries.reduce((sum, entry) => sum + entry.fuel_amount, 0);
+            const totalCost = vehicleEntries.reduce((sum, entry) => sum + entry.fuel_cost, 0);
+            
+            // Calculate total distance (last odometer - first odometer)
+            let totalDistance = 0;
+            if (vehicleEntries.length > 1) {
+                totalDistance = vehicleEntries[vehicleEntries.length - 1].odometer - vehicleEntries[0].odometer;
+            }
+            
+            const avgMileage = totalDistance > 0 ? totalDistance / totalFuel : 0;
+            const costPerKm = totalDistance > 0 ? totalCost / totalDistance : 0;
             
             // Update basic metrics
             document.getElementById('avgMileage').textContent = `${avgMileage.toFixed(1)} km/l`;
@@ -1526,12 +1803,13 @@
             document.getElementById('totalDistance').textContent = `${totalDistance} km`;
             
             // Calculate comparison metrics (simplified for demo)
+            // In a real app, you would calculate these based on actual period data
             const currentMileage = avgMileage;
             const previousMileage = avgMileage * 0.95; // Simulate 5% improvement
             
-            const momChange = ((currentMileage - previousMileage) / previousMileage * 100).toFixed(1);
-            const qoqChange = ((currentMileage - previousMileage * 0.98) / (previousMileage * 0.98) * 100).toFixed(1);
-            const yoyChange = ((currentMileage - previousMileage * 0.93) / (previousMileage * 0.93) * 100).toFixed(1);
+            const momChange = currentMileage > 0 ? ((currentMileage - previousMileage) / previousMileage * 100).toFixed(1) : 0;
+            const qoqChange = currentMileage > 0 ? ((currentMileage - previousMileage * 0.98) / (previousMileage * 0.98) * 100).toFixed(1) : 0;
+            const yoyChange = currentMileage > 0 ? ((currentMileage - previousMileage * 0.93) / (previousMileage * 0.93) * 100).toFixed(1) : 0;
             
             // Update comparison metrics
             document.getElementById('momChange').textContent = `${momChange > 0 ? '+' : ''}${momChange}%`;
@@ -1548,83 +1826,6 @@
             document.getElementById('yoyChange').className = `comparison-value ${yoyChange >= 0 ? 'positive' : 'negative'}`;
             document.getElementById('yoyCurrent').textContent = `${currentMileage.toFixed(1)} km/l`;
             document.getElementById('yoyPrevious').textContent = `${(previousMileage * 0.93).toFixed(1)} km/l`;
-            
-            // Update charts
-            updateCharts(vehicleEntries);
-        }
-
-        // Initialize Charts
-        function initCharts() {
-            const efficiencyCtx = document.getElementById('efficiencyChart').getContext('2d');
-            state.efficiencyChart = new Chart(efficiencyCtx, {
-                type: 'line',
-                data: {
-                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                    datasets: [{
-                        label: 'Mileage (km/l)',
-                        data: [14.2, 14.5, 14.8, 15.1, 15.3, 15.6, 15.2, 15.4, 15.7, 15.5, 15.8, 15.2],
-                        borderColor: '#4361ee',
-                        backgroundColor: 'rgba(67, 97, 238, 0.1)',
-                        borderWidth: 3,
-                        tension: 0.4,
-                        fill: true
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: false,
-                            min: 13,
-                            grid: {
-                                color: 'rgba(0,0,0,0.05)'
-                            }
-                        },
-                        x: {
-                            grid: {
-                                display: false
-                            }
-                        }
-                    }
-                }
-            });
-
-            const costCtx = document.getElementById('costChart').getContext('2d');
-            state.costChart = new Chart(costCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Fuel', 'Maintenance', 'Insurance', 'Taxes'],
-                    datasets: [{
-                        data: [65, 15, 12, 8],
-                        backgroundColor: [
-                            '#4361ee',
-                            '#4cc9f0',
-                            '#f8961e',
-                            '#43aa8b'
-                        ],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                }
-            });
-        }
-
-        // Update Charts with Real Data
-        function updateCharts(vehicleEntries) {
-            // This would be implemented to use real data from vehicleEntries
-            // For this demo, we'll just use sample data
         }
 
         // Initialize the app when the page loads
